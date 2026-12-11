@@ -195,7 +195,7 @@ export function EventDetailsPage() {
             <div className="flex items-baseline justify-between border-b border-slate-100 pb-4">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-                  Ticket Price
+                  Ticket Price (INR)
                 </p>
                 <p className="mt-1 font-display text-3xl font-extrabold text-slate-900">
                   {formatCurrency(event.ticketPrice)}

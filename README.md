@@ -31,9 +31,9 @@ Event ticketing platforms frequently suffer from race conditions (overselling li
 ### Attendee (`USER`) Features
 - Secure registration and login with bcrypt password hashing and JWT authentication.
 - Browse upcoming events with sorting (`eventDate`, `ticketPrice`, `name`, `availableSeats`) and pagination.
-- Combined multi-criteria search & filtering (keyword, venue, category, date range, price range).
+- Combined multi-criteria search & filtering (keyword, venue, category, date range, price range in INR `₹`).
 - Real-time seat availability badges and disabled booking controls for sold-out or already-started events.
-- Interactive booking flow with quantity validation, live total price preview, and instant confirmation summary.
+- Interactive booking flow with quantity validation, live total price preview in Indian Rupees (`₹`), and instant confirmation summary.
 - Personal **My Bookings** view with eligible cancellation (owner-only, before event start, single-use cancellation) that atomically restores seats.
 
 ### Administrator (`ADMIN`) Features
@@ -169,7 +169,7 @@ Relationships:
 1. **Unique Event Code:** Rejected with `409 Conflict` on create or update without altering existing records.
 2. **Valid Ticket Quantity:** Must be an integer `>= 1` and `<= availableSeats`. Zero, negative, decimal, missing, or excess quantities are rejected without modifying seats.
 3. **No Past Events:** Events whose `eventDate <= now` cannot be booked (full timestamp comparison).
-4. **Historical Price Integrity:** `ticketPriceAtBooking` and `totalPrice` are stored at booking time using `decimal.js` and never change if event prices are updated later.
+4. **Historical Price Integrity:** `ticketPriceAtBooking` and `totalPrice` are stored in **INR (`₹`)** at booking time using `decimal.js` (`DECIMAL(10, 2)`) and never change if event prices are updated later.
 5. **Cancellation Policy:** Owner-only, allowed only before event start, single cancellation only (`409` on second attempt), restores `availableSeats` atomically.
 6. **Concurrency Safety:** `SELECT ... FOR UPDATE` row locking + conditional seat decrement inside a MySQL transaction prevents overselling.
 7. **Seat Addition:** Positive whole numbers only; increments both `totalSeats` and `availableSeats` without affecting existing bookings.

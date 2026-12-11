@@ -1,9 +1,11 @@
 export function formatCurrency(amount: string | number): string {
   const num = typeof amount === 'string' ? parseFloat(amount) : amount;
-  if (Number.isNaN(num)) return '$0.00';
-  return new Intl.NumberFormat('en-US', {
+  if (Number.isNaN(num)) return '₹0.00';
+  return new Intl.NumberFormat('en-IN', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'INR',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   }).format(num);
 }
 

@@ -248,7 +248,7 @@ export function EventsPage() {
 
           <div>
             <label htmlFor="filter-min-price" className="block text-xs font-medium text-slate-600">
-              Min Price ($)
+              Min Price (₹)
             </label>
             <input
               id="filter-min-price"
@@ -267,7 +267,7 @@ export function EventsPage() {
 
           <div>
             <label htmlFor="filter-max-price" className="block text-xs font-medium text-slate-600">
-              Max Price ($)
+              Max Price (₹)
             </label>
             <input
               id="filter-max-price"
@@ -279,7 +279,7 @@ export function EventsPage() {
                 setMaxPrice(e.target.value);
                 setPage(1);
               }}
-              placeholder="500"
+              placeholder="5000"
               className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
             />
           </div>

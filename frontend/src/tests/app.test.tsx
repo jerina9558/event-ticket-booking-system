@@ -65,7 +65,7 @@ const sampleEvent: EventItem = {
   venue: 'Metro Convention Center',
   category: 'Technology',
   eventDate: futureIso,
-  ticketPrice: '120.00',
+  ticketPrice: '1200.00',
   totalSeats: 100,
   availableSeats: 25,
 };
@@ -175,6 +175,7 @@ describe('EventPulse Frontend Integration Tests', () => {
         'href',
         '/events/10'
       );
+      expect(screen.getAllByText(/₹1,200\.00/i).length).toBeGreaterThan(0);
       expect(screen.getByRole('button', { name: /sold out/i })).toBeDisabled();
       expect(screen.getByRole('button', { name: /event started/i })).toBeDisabled();
     });
@@ -190,15 +191,15 @@ describe('EventPulse Frontend Integration Tests', () => {
         JSON.stringify({ id: 2, name: 'Buyer', email: 'buyer@test.com', role: 'USER' })
       );
 
-      const limitedEvent: EventItem = { ...sampleEvent, availableSeats: 3, ticketPrice: '50.00' };
+      const limitedEvent: EventItem = { ...sampleEvent, availableSeats: 3, ticketPrice: '500.00' };
       vi.mocked(eventService.getEventById).mockResolvedValue(limitedEvent);
       vi.mocked(bookingService.bookTickets).mockResolvedValue({
         id: 501,
         userId: 2,
         eventId: 10,
         tickets: 2,
-        ticketPriceAtBooking: '50.00',
-        totalPrice: '100.00',
+        ticketPriceAtBooking: '500.00',
+        totalPrice: '1000.00',
         bookingDate: new Date().toISOString(),
         status: 'CONFIRMED',
         event: limitedEvent,
@@ -207,6 +208,7 @@ describe('EventPulse Frontend Integration Tests', () => {
       renderWithRoute('/events/10');
 
       expect(await screen.findByText('Cloud Architecture Summit')).toBeInTheDocument();
+      expect(screen.getAllByText(/₹500\.00/).length).toBeGreaterThan(0);
       const qtyInput = screen.getByLabelText(/number of tickets/i);
 
       await user.clear(qtyInput);
@@ -225,6 +227,7 @@ describe('EventPulse Frontend Integration Tests', () => {
       });
       expect(await screen.findByText(/booking confirmed!/i)).toBeInTheDocument();
       expect(screen.getByText('#501')).toBeInTheDocument();
+      expect(screen.getByText(/₹1,000\.00/)).toBeInTheDocument();
     });
   });
 
@@ -243,8 +246,8 @@ describe('EventPulse Frontend Integration Tests', () => {
         userId: 2,
         eventId: 10,
         tickets: 2,
-        ticketPriceAtBooking: '120.00',
-        totalPrice: '240.00',
+        ticketPriceAtBooking: '1200.00',
+        totalPrice: '2400.00',
         bookingDate: new Date().toISOString(),
         status: 'CONFIRMED',
         event: sampleEvent,
@@ -261,6 +264,7 @@ describe('EventPulse Frontend Integration Tests', () => {
       renderWithRoute('/bookings');
 
       expect(await screen.findByText(/booking #77/i)).toBeInTheDocument();
+      expect(screen.getByText(/₹2,400\.00/)).toBeInTheDocument();
       await user.click(screen.getByRole('button', { name: /cancel booking/i }));
       expect(screen.getByRole('dialog')).toBeInTheDocument();
       await user.click(screen.getByRole('button', { name: /yes, cancel booking/i }));

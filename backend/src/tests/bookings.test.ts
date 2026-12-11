@@ -50,7 +50,7 @@ describe('Ticket Booking, Concurrency, and Cancellation APIs', () => {
           venue: 'Blue Note',
           category: 'Music',
           eventDate: futureDate(5),
-          ticketPrice: '49.99',
+          ticketPrice: '499.00',
           totalSeats: 20,
           availableSeats: 20,
         },
@@ -65,8 +65,8 @@ describe('Ticket Booking, Concurrency, and Cancellation APIs', () => {
       expect(res.body.success).toBe(true);
       expect(res.body.data.tickets).toBe(1);
       expect(res.body.data.status).toBe('CONFIRMED');
-      expect(Number(res.body.data.ticketPriceAtBooking)).toBe(49.99);
-      expect(Number(res.body.data.totalPrice)).toBe(49.99);
+      expect(Number(res.body.data.ticketPriceAtBooking)).toBe(499.0);
+      expect(Number(res.body.data.totalPrice)).toBe(499.0);
 
       const updatedEvent = await prisma.event.findUnique({ where: { id: event.id } });
       expect(updatedEvent?.availableSeats).toBe(19);
@@ -81,7 +81,7 @@ describe('Ticket Booking, Concurrency, and Cancellation APIs', () => {
           venue: 'Opera House',
           category: 'Music',
           eventDate: futureDate(7),
-          ticketPrice: '33.33',
+          ticketPrice: '333.33',
           totalSeats: 50,
           availableSeats: 50,
         },
@@ -93,13 +93,13 @@ describe('Ticket Booking, Concurrency, and Cancellation APIs', () => {
         .send({ tickets: 3 });
 
       expect(bookRes.status).toBe(201);
-      expect(Number(bookRes.body.data.totalPrice)).toBe(99.99);
+      expect(Number(bookRes.body.data.totalPrice)).toBe(999.99);
 
       // Admin later changes ticket price
       await request(app)
         .put(`/api/events/${event.id}`)
         .set('Authorization', `Bearer ${adminToken}`)
-        .send({ ticketPrice: 99.0 });
+        .send({ ticketPrice: 999.0 });
 
       const myBookingsRes = await request(app)
         .get('/api/bookings/me')
@@ -107,8 +107,8 @@ describe('Ticket Booking, Concurrency, and Cancellation APIs', () => {
 
       expect(myBookingsRes.status).toBe(200);
       expect(myBookingsRes.body.data.bookings).toHaveLength(1);
-      expect(Number(myBookingsRes.body.data.bookings[0].ticketPriceAtBooking)).toBe(33.33);
-      expect(Number(myBookingsRes.body.data.bookings[0].totalPrice)).toBe(99.99);
+      expect(Number(myBookingsRes.body.data.bookings[0].ticketPriceAtBooking)).toBe(333.33);
+      expect(Number(myBookingsRes.body.data.bookings[0].totalPrice)).toBe(999.99);
     });
 
     it('rejects zero, negative, decimal, missing, and over-capacity ticket quantities without altering seats', async () => {

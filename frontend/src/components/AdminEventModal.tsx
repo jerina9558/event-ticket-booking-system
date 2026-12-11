@@ -69,7 +69,7 @@ export function AdminEventModal({
       setCategory('Music');
       setDate('');
       setTime('19:00');
-      setTicketPrice('49.99');
+      setTicketPrice('499.00');
       setTotalSeats('100');
       setImageUrl('');
     }
@@ -270,7 +270,7 @@ export function AdminEventModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="evt-price" className="block text-xs font-semibold text-slate-700">
-                Ticket Price (USD) *
+                Ticket Price (INR ₹) *
               </label>
               <input
                 id="evt-price"
@@ -279,6 +279,7 @@ export function AdminEventModal({
                 step="0.01"
                 value={ticketPrice}
                 onChange={(e) => setTicketPrice(e.target.value)}
+                placeholder="e.g. 499.00"
                 required
                 className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
               />

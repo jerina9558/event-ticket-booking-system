@@ -11,9 +11,9 @@ import { createEventSchema } from '../../validators/eventValidator';
 describe('Domain Business Rules & Validators (Unit Tests)', () => {
   describe('Monetary decimal calculation', () => {
     it('calculates exact total price without floating-point rounding drift', () => {
-      expect(calculateBookingTotal('19.99', 3).toFixed(2)).toBe('59.97');
+      expect(calculateBookingTotal('199.99', 3).toFixed(2)).toBe('599.97');
       expect(calculateBookingTotal('0.10', 3).toFixed(2)).toBe('0.30');
-      expect(calculateBookingTotal('33.33', 3).toFixed(2)).toBe('99.99');
+      expect(calculateBookingTotal('333.33', 3).toFixed(2)).toBe('999.99');
     });
   });
 

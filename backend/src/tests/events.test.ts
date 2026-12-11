@@ -76,7 +76,7 @@ describe('Event Management & Search APIs', () => {
           venue: 'Grand Convention Center',
           category: 'Technology',
           eventDate: futureDate(10),
-          ticketPrice: 149.5,
+          ticketPrice: 1499.5,
           totalSeats: 200,
           imageUrl: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87',
         });
@@ -85,7 +85,7 @@ describe('Event Management & Search APIs', () => {
       expect(res.body.success).toBe(true);
       expect(res.body.data.eventCode).toBe('TECH-2026');
       expect(res.body.data.availableSeats).toBe(200);
-      expect(Number(res.body.data.ticketPrice)).toBe(149.5);
+      expect(Number(res.body.data.ticketPrice)).toBe(1499.5);
     });
 
     it('rejects duplicate eventCode with 409 without modifying existing record', async () => {
@@ -327,7 +327,7 @@ describe('Event Management & Search APIs', () => {
             venue: 'Old Stadium',
             category: 'Music',
             eventDate: new Date(pastDate(5)),
-            ticketPrice: '25.00',
+            ticketPrice: '250.00',
             totalSeats: 100,
             availableSeats: 50,
           },
@@ -338,7 +338,7 @@ describe('Event Management & Search APIs', () => {
             venue: 'Echo Arena',
             category: 'Music',
             eventDate: new Date(futureDate(3)),
-            ticketPrice: '45.00',
+            ticketPrice: '450.00',
             totalSeats: 150,
             availableSeats: 150,
           },
@@ -349,7 +349,7 @@ describe('Event Management & Search APIs', () => {
             venue: 'Silicon Hall',
             category: 'Technology',
             eventDate: new Date(futureDate(10)),
-            ticketPrice: '199.00',
+            ticketPrice: '1999.00',
             totalSeats: 300,
             availableSeats: 300,
           },
@@ -360,7 +360,7 @@ describe('Event Management & Search APIs', () => {
             venue: 'Echo Arena',
             category: 'Sports',
             eventDate: new Date(futureDate(20)),
-            ticketPrice: '30.00',
+            ticketPrice: '300.00',
             totalSeats: 500,
             availableSeats: 500,
           },
@@ -394,7 +394,7 @@ describe('Event Management & Search APIs', () => {
       expect(catRes.status).toBe(200);
       expect(catRes.body.data.events).toHaveLength(1);
 
-      const priceRes = await request(app).get('/api/events/search?minPrice=40&maxPrice=100');
+      const priceRes = await request(app).get('/api/events/search?minPrice=400&maxPrice=1000');
       expect(priceRes.status).toBe(200);
       expect(priceRes.body.data.events).toHaveLength(1);
       expect(priceRes.body.data.events[0].eventCode).toBe('MUS-001');
@@ -407,7 +407,7 @@ describe('Event Management & Search APIs', () => {
       expect(dateRes.body.data.events[0].eventCode).toBe('TECH-001');
 
       const combinedRes = await request(app).get(
-        '/api/events/search?venue=Echo&category=Sports&maxPrice=35'
+        '/api/events/search?venue=Echo&category=Sports&maxPrice=350'
       );
       expect(combinedRes.status).toBe(200);
       expect(combinedRes.body.data.events).toHaveLength(1);

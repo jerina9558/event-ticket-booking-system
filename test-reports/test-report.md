@@ -12,7 +12,7 @@
 | Suite | Test Files | Total Tests | Passed | Failed | Skipped | Statement / Line Coverage | Branch Coverage | Function Coverage |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Backend (Unit + MySQL Integration + Concurrency)** | 6 | 49 | 49 | 0 | 0 | 88.54% | 81.52% | 96.77% |
-| **Frontend (React Integration)** | 1 | 7 | 7 | 0 | 0 | 74.77% | 65.26% | 43.39% |
+| **Frontend (React Integration)** | 1 | 7 | 7 | 0 | 0 | 74.80% | 65.26% | 43.39% |
 | **Combined Total** | **7** | **56** | **56** | **0** | **0** | — | — | — |
 
 ---
@@ -68,9 +68,9 @@
   - Registration password-mismatch validation and API submission
   - Login validation & API error banner display
   - Event dashboard loading & search filter invocation
-  - `EventCard` disabled states for sold-out and already-started events
-  - `EventDetailsPage` total price calculation, over-capacity validation, and booking confirmation navigation
-  - `MyBookingsPage` display and cancellation via `ConfirmModal`
+  - `EventCard` INR (`₹`) display and disabled states for sold-out and already-started events
+  - `EventDetailsPage` INR (`₹`) total price calculation, over-capacity validation, and booking confirmation navigation
+  - `MyBookingsPage` INR (`₹`) display and cancellation via `ConfirmModal`
   - `ProtectedRoute` admin role enforcement (redirects `USER`, renders Admin Console for `ADMIN`)
 
 ---
